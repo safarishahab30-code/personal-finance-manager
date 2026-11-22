@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>داشبورد مدیریت مالی</title>
+</head>
+<body>
+    <h1>داشبورد مدیریت مالی</h1>
+    <p>سلام {{ request.user.username }}، خوش آمدید.</p>
+
+    <hr>
+
+    <h2>ثبت تراکنش جدید</h2>
+    <form method="post" action="{% url 'add_transaction' %}">
+        {% csrf_token %}
+        {{ trans_form.as_p }}
+        <button type="submit">ثبت تراکنش</button>
+    </form>
+
+    <hr>
+
+    <h2>تراکنش‌ها</h2>
+    {% if transactions %}
+        <ul>
+            {% for transaction in transactions %}
+                <li>{{ transaction }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>هنوز تراکنشی ثبت نشده است.</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>بودجه‌ها</h2>
+    {% if budgets %}
+        <ul>
+            {% for budget in budgets %}
+                <li>{{ budget }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>هنوز بودجه‌ای ثبت نشده است.</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>قلک‌ها</h2>
+    {% if piggy_banks %}
+        <ul>
+            {% for piggy_bank in piggy_banks %}
+                <li>{{ piggy_bank }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>هنوز قلکی ثبت نشده است.</p>
+    {% endif %}
+</body>
+</html>

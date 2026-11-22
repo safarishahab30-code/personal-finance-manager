@@ -15,9 +15,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import include, path  # 1. افزودن include
+from django.urls import path
+from django.shortcuts import redirect
+from finance import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('finance.urls')),  # 2. اتصال مسیرهای اپلیکیشن finance به ریشه سایت
+    path("", lambda request: redirect("dashboard")),
+    path("admin/", admin.site.urls),
+    path("dashboard/", views.dashboard_view, name="dashboard"),
+    path("transaction/add/", views.add_transaction_view, name="add_transaction"),
 ]
+
