@@ -26,8 +26,13 @@ def dashboard_view(request):
 def add_transaction_view(request):
     if request.method == 'POST':
         form = TransactionForm(request.POST)
+
         if form.is_valid():
             transaction = form.save(commit=False)
             transaction.user = request.user
             transaction.save()
+            return redirect('dashboard')
+
+        print(form.errors)  # خطاهای فرم را در ترمینال نشان می‌دهد
+
     return redirect('dashboard')

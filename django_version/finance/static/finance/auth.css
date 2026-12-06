@@ -1,0 +1,18 @@
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.auth-container h2 {
+    color: #bb86fc;
+    margin-bottom: 20px;
+}
+
+.auth-container input {
+    margin-bottom: 15px;
+}

@@ -6,7 +6,7 @@ class TransactionForm(forms.ModelForm):
         model = Transaction
         fields = ['title', 'amount', 'transaction_type', 'category', 'date']
         widgets = {
-            'date': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
+            'date': forms.DateInput(attrs={'class': 'form-control','id': 'pdate','type': 'text','placeholder': 'برای انتخاب تاریخ کلیک کنید','autocomplete': 'off'}),
             'title': forms.TextInput(attrs={'class': 'form-control'}),
             'amount': forms.NumberInput(attrs={'class': 'form-control'}),
             'transaction_type': forms.Select(attrs={'class': 'form-control'}),
